@@ -15,6 +15,7 @@ function page_header(string $title, string $subtitle = ''): void
         'vehicle_search.php' => 'Vehicle Search',
         'maintenance_history.php' => 'Maintenance History',
         'reports.php' => 'Reports',
+        'sql_injection.php' => 'SQL Injection',
     ];
     $current = basename($_SERVER['PHP_SELF'] ?? '');
     ?>

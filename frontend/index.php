@@ -67,6 +67,7 @@ page_header('Home', 'Fleet operations overview');
       <li><a href="vehicle_search.php">Vehicle Search</a> — filter by type and service status</li>
       <li><a href="maintenance_history.php">Maintenance History</a> — look up work orders for a vehicle</li>
       <li><a href="reports.php">Reports</a> — route use, driver workload, repair costs</li>
+      <li><a href="sql_injection.php">SQL Injection</a> — vulnerable and secure vehicle lookup</li>
     </ul>
 
     <?php if ($dbOk): ?>
