@@ -16,6 +16,12 @@ Desktop.ini
 .env.*
 !.env.example
 
+# Node (db setup helper)
+node_modules/
+
+# Docker / OS
+*.log
+
 # Python (if used for generating project files)
 __pycache__/
 *.pyc

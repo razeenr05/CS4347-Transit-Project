@@ -1,0 +1,39 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: city_transit_mysql
+    restart: unless-stopped
+    command: ["--local-infile=1"]
+    environment:
+      MYSQL_ROOT_PASSWORD: transit_root
+    ports:
+      - "3307:3306"
+    volumes:
+      - transit_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ptransit_root"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    container_name: city_transit_web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: transit_app
+      DB_PASSWORD: transit_app_pw
+      DB_NAME: city_transit_hub
+    volumes:
+      - ./frontend:/var/www/html
+      - ./backend:/var/www/backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  transit_mysql_data:

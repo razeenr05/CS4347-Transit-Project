@@ -1,8 +1,3 @@
-/**
- * City Transit & Fleet Maintenance Hub — client-side validation (Phase 3 Task B)
- * Preview only: forms do not write to a database.
- */
-
 function clearError(el) {
   var existing = el.parentElement.querySelector(".error");
   if (existing) {
@@ -18,9 +13,6 @@ function showError(el, message) {
   el.parentElement.appendChild(err);
 }
 
-/**
- * Trip Scheduling: arrival time must be after departure time (same date).
- */
 function validateTripTimes(form) {
   var dep = form.querySelector('[name="scheduled_departure"]');
   var arr = form.querySelector('[name="scheduled_arrival"]');
@@ -39,10 +31,6 @@ function validateTripTimes(form) {
   return true;
 }
 
-/**
- * Maintenance: completed orders require a completion date.
- * Repair cost, if provided, must be nonnegative (also enforced by HTML min).
- */
 function validateMaintenance(form) {
   var status = form.querySelector('[name="status"]');
   var completion = form.querySelector('[name="completion_date"]');
@@ -75,9 +63,6 @@ function validateMaintenance(form) {
   return ok;
 }
 
-/**
- * Vehicle: mileage must be nonnegative (also enforced by HTML min).
- */
 function validateVehicle(form) {
   var mileage = form.querySelector('[name="mileage"]');
   if (!mileage) {

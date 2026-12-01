@@ -1,0 +1,16 @@
+{
+  "name": "cs4347-transit-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:up": "docker compose up -d mysql",
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:reset": "node scripts/setup-db.mjs",
+    "app:up": "docker compose up -d --build",
+    "app:down": "docker compose down"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.12.0"
+  }
+}
